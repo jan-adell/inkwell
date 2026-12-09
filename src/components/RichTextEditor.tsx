@@ -4,6 +4,7 @@ import type { Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useAppStore } from "../store/appStore";
 import { ENTITY_HIGHLIGHT_KEY, EntityHighlightExtension } from "../extensions/entityHighlight";
+import { VerticalPageBreakExtension } from "../extensions/verticalPageBreak";
 
 interface Props {
   mode: "prose" | "notes";
@@ -12,6 +13,7 @@ interface Props {
   onEditorReady?: (editor: Editor | null) => void;
   placeholder?: string;
   className?: string;
+  pageSize?: "A5" | "A4" | "A3" | "unlimited";
 }
 
 const EMPTY_DOC = '{"type":"doc","content":[]}';
@@ -30,6 +32,7 @@ function buildExtensions(mode: "prose" | "notes") {
       strike: false,
     }),
     EntityHighlightExtension,
+    ...(mode === "prose" ? [VerticalPageBreakExtension] : []),
   ];
 }
 
@@ -37,7 +40,7 @@ function getPlainText(editor: Editor | null): string {
   return editor?.getText() ?? "";
 }
 
-export function RichTextEditor({ mode, value, onChange, onEditorReady, placeholder, className }: Props) {
+export function RichTextEditor({ mode, value, onChange, onEditorReady, placeholder, className, pageSize = "A4" }: Props) {
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -60,6 +63,7 @@ export function RichTextEditor({ mode, value, onChange, onEditorReady, placehold
           mode === "prose" ? "prose-prose" : "prose-notes",
         ].join(" "),
         ...(placeholder ? { "data-placeholder": placeholder } : {}),
+        "data-page-size": pageSize,
         contenteditable: "true",
         spellcheck: "true",
       },
@@ -69,9 +73,6 @@ export function RichTextEditor({ mode, value, onChange, onEditorReady, placehold
     },
   });
 
-  // TipTap can finish creating the editor after the first React render. Notify
-  // the parent from an effect so the toolbar gets the instance consistently in
-  // both Linux WebKit and Windows WebView2.
   useEffect(() => {
     if (!editor) return;
     editor.setEditable(true);
@@ -90,6 +91,8 @@ export function RichTextEditor({ mode, value, onChange, onEditorReady, placehold
   useEffect(() => {
     if (!editor) return;
     editor.setEditable(true);
+    editor.view.dom.setAttribute("data-page-size", pageSize);
+    window.dispatchEvent(new Event("resize"));
     const current = JSON.stringify(editor.getJSON());
     const incoming = value || EMPTY_DOC;
     if (current !== incoming) {
@@ -99,7 +102,7 @@ export function RichTextEditor({ mode, value, onChange, onEditorReady, placehold
         editor.commands.setContent(null, { emitUpdate: false });
       }
     }
-  }, [value, editor]);
+  }, [value, pageSize, editor]);
 
   return (
     <div
