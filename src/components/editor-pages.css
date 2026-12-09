@@ -1,69 +1,84 @@
-/* Paginate the ProseMirror surface into fixed-size page columns. The gap includes
-   both page margins plus a small visual gutter between consecutive sheets. */
+/* Keep one continuous editable surface and paint page-sized paper bands vertically.
+   CSS columns paginate horizontally, which is not the expected page flow here. */
+.page-sheet.page-size-A5,
+.page-sheet.page-size-A4,
+.page-sheet.page-size-A3 {
+  height: auto !important;
+}
+
 .page-sheet.page-size-A5 {
-  height: 210mm;
+  min-height: 210mm;
+  background-size: 100% 234mm;
+  background-image: linear-gradient(
+    to bottom,
+    theme("colors.ink.deep") 0,
+    theme("colors.ink.deep") calc(210mm - 1px),
+    theme("colors.ink.border") calc(210mm - 1px),
+    theme("colors.ink.border") 210mm,
+    theme("colors.ink.void") 210mm,
+    theme("colors.ink.void") 234mm
+  );
 }
 
 .page-sheet.page-size-A4 {
-  height: 297mm;
+  min-height: 297mm;
+  background-size: 100% 321mm;
+  background-image: linear-gradient(
+    to bottom,
+    theme("colors.ink.deep") 0,
+    theme("colors.ink.deep") calc(297mm - 1px),
+    theme("colors.ink.border") calc(297mm - 1px),
+    theme("colors.ink.border") 297mm,
+    theme("colors.ink.void") 297mm,
+    theme("colors.ink.void") 321mm
+  );
 }
 
 .page-sheet.page-size-A3 {
-  height: 420mm;
+  min-height: 420mm;
+  background-size: 100% 444mm;
+  background-image: linear-gradient(
+    to bottom,
+    theme("colors.ink.deep") 0,
+    theme("colors.ink.deep") calc(420mm - 1px),
+    theme("colors.ink.border") calc(420mm - 1px),
+    theme("colors.ink.border") 420mm,
+    theme("colors.ink.void") 420mm,
+    theme("colors.ink.void") 444mm
+  );
 }
 
-.page-sheet.page-size-unlimited {
-  height: auto;
+.page-sheet.page-size-A5,
+.page-sheet.page-size-A4,
+.page-sheet.page-size-A3 {
+  background-repeat: repeat-y;
+  background-attachment: local;
 }
 
 .page-sheet-content {
-  height: 100%;
+  height: auto;
   min-height: 0;
 }
 
 .page-sheet-content .prose-editor-container,
 .page-sheet-content .ProseMirror {
-  height: 100%;
-}
-
-.page-size-A5 .page-sheet-content .prose-prose {
-  --page-column-width: calc(148mm - 70mm);
-  --page-column-gap: calc(70mm + 48px);
-}
-
-.page-size-A4 .page-sheet-content .prose-prose {
-  --page-column-width: calc(210mm - 70mm);
-  --page-column-gap: calc(70mm + 48px);
-}
-
-.page-size-A3 .page-sheet-content .prose-prose {
-  --page-column-width: calc(297mm - 70mm);
-  --page-column-gap: calc(70mm + 48px);
+  height: auto;
 }
 
 .page-sheet-content .prose-prose {
   box-sizing: border-box;
-  width: max-content;
-  min-width: 100%;
-  column-width: var(--page-column-width);
-  column-gap: var(--page-column-gap);
-  column-rule: 1px solid theme("colors.ink.border");
-  column-fill: auto;
-  overflow: visible;
-}
-
-.page-sheet-content .prose-prose > * {
-  break-inside: avoid-column;
-}
-
-.page-size-unlimited .page-sheet-content,
-.page-size-unlimited .prose-editor-container,
-.page-size-unlimited .prose-prose {
-  height: auto;
-}
-
-.page-size-unlimited .prose-prose {
   width: 100%;
+  min-height: 240px;
+  height: auto;
   columns: auto;
+  column-width: auto;
+  column-gap: normal;
   column-rule: none;
+  overflow: visible;
+  background: none;
+}
+
+.page-sheet.page-size-unlimited {
+  height: auto !important;
+  background-image: none;
 }
