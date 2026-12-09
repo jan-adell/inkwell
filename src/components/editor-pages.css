@@ -52,7 +52,6 @@
 .editor-page-break-spacer {
   display: block;
   width: 100%;
-  background: theme("colors.ink.void");
   pointer-events: none;
   user-select: none;
 }
