@@ -14,6 +14,7 @@ import "@fontsource/jetbrains-mono/400-italic.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "@fontsource/jetbrains-mono/600-italic.css";
 import "./index.css";
+import "./components/editor-pages.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

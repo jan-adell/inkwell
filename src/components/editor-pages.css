@@ -1,12 +1,46 @@
-/* Visual page boundaries in the writing surface (A4 page height plus a modest gutter). */
-.prose-prose {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(297mm - 1px),
-    theme("colors.ink.border") 297mm,
-    transparent calc(297mm + 1px),
-    transparent 321mm
-  );
-  background-attachment: local;
+/* Paginate the editable ProseMirror surface into fixed-height page columns. */
+.page-sheet.page-size-A5 {
+  height: 210mm;
+}
+
+.page-sheet.page-size-A4 {
+  height: 297mm;
+}
+
+.page-sheet.page-size-A3 {
+  height: 420mm;
+}
+
+.page-sheet.page-size-unlimited {
+  height: auto;
+}
+
+.page-sheet-content {
+  height: 100%;
+  min-height: 0;
+}
+
+.page-sheet-content .prose-editor-container,
+.page-sheet-content .ProseMirror {
+  height: 100%;
+}
+
+.page-sheet-content .prose-prose {
+  box-sizing: border-box;
+  column-width: 100%;
+  column-gap: 48px;
+  column-rule: 1px solid theme("colors.ink.border");
+  column-fill: auto;
+  overflow: visible;
+}
+
+.page-size-unlimited .page-sheet-content,
+.page-size-unlimited .prose-editor-container,
+.page-size-unlimited .prose-prose {
+  height: auto;
+}
+
+.page-size-unlimited .prose-prose {
+  columns: auto;
+  column-rule: none;
 }
