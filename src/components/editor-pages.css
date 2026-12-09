@@ -1,4 +1,5 @@
-/* Paginate the editable ProseMirror surface into fixed-height page columns. */
+/* Paginate the ProseMirror surface into fixed-size page columns. The gap includes
+   both page margins plus a small visual gutter between consecutive sheets. */
 .page-sheet.page-size-A5 {
   height: 210mm;
 }
@@ -25,13 +26,34 @@
   height: 100%;
 }
 
+.page-size-A5 .page-sheet-content .prose-prose {
+  --page-column-width: calc(148mm - 70mm);
+  --page-column-gap: calc(70mm + 48px);
+}
+
+.page-size-A4 .page-sheet-content .prose-prose {
+  --page-column-width: calc(210mm - 70mm);
+  --page-column-gap: calc(70mm + 48px);
+}
+
+.page-size-A3 .page-sheet-content .prose-prose {
+  --page-column-width: calc(297mm - 70mm);
+  --page-column-gap: calc(70mm + 48px);
+}
+
 .page-sheet-content .prose-prose {
   box-sizing: border-box;
-  column-width: 100%;
-  column-gap: 48px;
+  width: max-content;
+  min-width: 100%;
+  column-width: var(--page-column-width);
+  column-gap: var(--page-column-gap);
   column-rule: 1px solid theme("colors.ink.border");
   column-fill: auto;
   overflow: visible;
+}
+
+.page-sheet-content .prose-prose > * {
+  break-inside: avoid-column;
 }
 
 .page-size-unlimited .page-sheet-content,
@@ -41,6 +63,7 @@
 }
 
 .page-size-unlimited .prose-prose {
+  width: 100%;
   columns: auto;
   column-rule: none;
 }
