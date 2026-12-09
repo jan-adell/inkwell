@@ -11,19 +11,19 @@
 .page-sheet.page-size-A5 {
   min-height: 210mm;
   background-size: 100% 220mm;
-  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(210mm - 1px), theme("colors.ink.border") calc(210mm - 1px), theme("colors.ink.border") 210mm, theme("colors.ink.void") 210mm, theme("colors.ink.void") 220mm);
+  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(210mm - 1px), theme("colors.ink.border") calc(210mm - 1px), theme("colors.ink.border") 210mm, theme("colors.ink.deep") 210mm, theme("colors.ink.deep") 220mm);
 }
 
 .page-sheet.page-size-A4 {
   min-height: 297mm;
   background-size: 100% 307mm;
-  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(297mm - 1px), theme("colors.ink.border") calc(297mm - 1px), theme("colors.ink.border") 297mm, theme("colors.ink.void") 297mm, theme("colors.ink.void") 307mm);
+  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(297mm - 1px), theme("colors.ink.border") calc(297mm - 1px), theme("colors.ink.border") 297mm, theme("colors.ink.deep") 297mm, theme("colors.ink.deep") 307mm);
 }
 
 .page-sheet.page-size-A3 {
   min-height: 420mm;
   background-size: 100% 430mm;
-  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(420mm - 1px), theme("colors.ink.border") calc(420mm - 1px), theme("colors.ink.border") 420mm, theme("colors.ink.void") 420mm, theme("colors.ink.void") 430mm);
+  background-image: linear-gradient(to bottom, theme("colors.ink.deep") 0, theme("colors.ink.deep") calc(420mm - 1px), theme("colors.ink.border") calc(420mm - 1px), theme("colors.ink.border") 420mm, theme("colors.ink.deep") 420mm, theme("colors.ink.deep") 430mm);
 }
 
 .page-sheet-content {
@@ -52,6 +52,7 @@
 .editor-page-break-spacer {
   display: block;
   width: 100%;
+  background: theme("colors.ink.deep");
   pointer-events: none;
   user-select: none;
 }
