@@ -1,14 +1,15 @@
-/* Keep one continuous editable surface and paint page-sized paper bands vertically.
-   CSS columns paginate horizontally, which is not the expected page flow here. */
+/* Keep one continuous editable surface and paint distinct page sheets vertically. */
 .page-sheet.page-size-A5,
 .page-sheet.page-size-A4,
 .page-sheet.page-size-A3 {
   height: auto !important;
+  background-repeat: repeat-y;
+  background-attachment: local;
 }
 
 .page-sheet.page-size-A5 {
   min-height: 210mm;
-  background-size: 100% 234mm;
+  background-size: 100% 222mm;
   background-image: linear-gradient(
     to bottom,
     theme("colors.ink.deep") 0,
@@ -16,13 +17,13 @@
     theme("colors.ink.border") calc(210mm - 1px),
     theme("colors.ink.border") 210mm,
     theme("colors.ink.void") 210mm,
-    theme("colors.ink.void") 234mm
+    theme("colors.ink.void") 222mm
   );
 }
 
 .page-sheet.page-size-A4 {
   min-height: 297mm;
-  background-size: 100% 321mm;
+  background-size: 100% 309mm;
   background-image: linear-gradient(
     to bottom,
     theme("colors.ink.deep") 0,
@@ -30,13 +31,13 @@
     theme("colors.ink.border") calc(297mm - 1px),
     theme("colors.ink.border") 297mm,
     theme("colors.ink.void") 297mm,
-    theme("colors.ink.void") 321mm
+    theme("colors.ink.void") 309mm
   );
 }
 
 .page-sheet.page-size-A3 {
   min-height: 420mm;
-  background-size: 100% 444mm;
+  background-size: 100% 432mm;
   background-image: linear-gradient(
     to bottom,
     theme("colors.ink.deep") 0,
@@ -44,15 +45,8 @@
     theme("colors.ink.border") calc(420mm - 1px),
     theme("colors.ink.border") 420mm,
     theme("colors.ink.void") 420mm,
-    theme("colors.ink.void") 444mm
+    theme("colors.ink.void") 432mm
   );
-}
-
-.page-sheet.page-size-A5,
-.page-sheet.page-size-A4,
-.page-sheet.page-size-A3 {
-  background-repeat: repeat-y;
-  background-attachment: local;
 }
 
 .page-sheet-content {
