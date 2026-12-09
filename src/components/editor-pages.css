@@ -1,0 +1,12 @@
+/* Visual page boundaries in the writing surface (A4 page height plus a modest gutter). */
+.prose-prose {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(297mm - 1px),
+    theme("colors.ink.border") 297mm,
+    transparent calc(297mm + 1px),
+    transparent 321mm
+  );
+  background-attachment: local;
+}
